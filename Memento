@@ -1,0 +1,34 @@
+
+class Memento:
+    def __init__(self, word):
+        self.word = word
+
+class Speaker:
+    def __init__(self):
+        self.word = ""
+
+    def say(self, word):
+        self.word = word
+        print(f"Сказано: {self.word}")
+
+    def save(self):
+        return Memento(self.word)
+
+    def restore(self, memento):
+        self.word = memento.word
+        print(f"Мементо -> Повернення до слова: '{self.word}'")
+
+speaker = Speaker()
+history = []
+
+words_to_say = ["Привіт,", "ти", "просто", "Дурбецало"]
+
+for word in words_to_say:
+    history.append(speaker.save())
+    speaker.say(word)
+
+print("\nДумаю")
+
+speaker.restore(history.pop())
+
+speaker.say("Класний чувак")
